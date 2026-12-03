@@ -11,7 +11,7 @@ Every window of `word-link`, with what each part of it does and how to use it.
 ## The short version
 
 ```
-1. Download word-link.exe from the latest release. It runs on the .NET 10 Desktop Runtime.
+1. Download word-link.exe from the latest release. It runs on the .NET 10 Desktop Runtime or a later one.
 2. Type the board's words into the Red, Blue, Neutral and Black boxes, pressing Enter after each.
 3. Choose whose clue it is, press Find a clue, and give the best one with its number.
 4. Click each word as it's guessed, and find the next clue.

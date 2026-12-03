@@ -1,0 +1,45 @@
+<p align="center">
+  <a href="https://strongthium.com" title="Strongthium Labs"><img src="https://raw.githubusercontent.com/strongthium/.github/main/profile/banner-2200x440.png" alt="Strongthium Labs: Take back control of your internet."></a>
+</p>
+
+[word-link](../README.md) › [Manual](README.md) › Your data
+
+# Your data
+
+What `word-link` keeps, where, and what it sends.
+
+## What it keeps
+
+One folder, `%LOCALAPPDATA%\Strongthium\word-link\`, and nothing anywhere else:
+
+| | |
+|---|---|
+| `board.json` | the board's words, their colours and which are guessed, with whose clue it was and the boldness. Written at every change |
+| `settings.json` | the Anthropic API key, encrypted for your Windows account (DPAPI), so it can't be read from another account or another PC. Only once a key is saved |
+
+**Open the folder**, in [Settings](settings.md), shows it in Explorer. To remove everything, close the program and
+delete the folder. A damaged `board.json` is ignored, and the program starts with an empty board.
+
+The sample (`--sample`) writes nothing.
+
+## What it sends
+
+| | When | To | What |
+|---|---|---|---|
+| **Find a clue** | never | | it works on the PC, from the table inside the program |
+| **Ask Claude** | each time it's pressed | `api.anthropic.com`, with your key | which team, the board's words by colour (guessed and unguessed), and the boldness. See [Ask Claude](ask-claude.md) |
+| The update check | when About is opened, or **Check again** is pressed | `api.github.com` and, to update, `github.com` | that the question came from your address, and which program and version asked. See [About and updates](about.md) |
+
+Nothing else: no statistics, no crash reports, no other connections.
+
+← [Messages](messages.md) · [Contents](README.md)
+
+<!-- strongthium-links -->
+
+---
+
+<p align="center"><sub>
+<b>Strongthium open-source tools:</b> <a href="https://github.com/strongthium/emudhra-security-patch">eMudhra Security Patch</a> · <a href="https://github.com/strongthium/folder-size">Folder Size</a> · <a href="https://github.com/strongthium/health-reminder">Health Reminder</a> · <a href="https://github.com/strongthium/host-dossier">Host Dossier</a> · <a href="https://github.com/strongthium/outbound-watch">Outbound Watch</a> · <a href="https://github.com/strongthium/raw-convert">RAW Convert</a> · <a href="https://github.com/strongthium/video-dispatch">Video Dispatch</a> · <a href="https://github.com/strongthium/webdav-server">WebDAV Server</a> · <b>Word Link</b><br>
+<b>More from Strongthium:</b> <a href="https://strongthium.com/linux-server-firewall">Guard</a> · <a href="https://strongthium.com/self-hosted-mail-server">Mail</a> · <a href="https://strongthium.com/self-hosted-live-chat">Chat</a> · <a href="https://strongthium.com/windows-ssh-client">Remote</a> · <a href="https://strongthium.com/twilio-sms-desktop-app">SMS</a> · <a href="https://strongthium.com/time-tracking-invoicing-software">Work</a> · <a href="https://strongthium.com/windows-registry-editor">Registry</a> · <a href="https://strongthium.com/cfml-server">DotCF</a> · <a href="https://strongthium.com/video-conferencing-dial-up-modem">Convey</a><br>
+<a href="https://strongthium.com">Strongthium Labs</a> · Take back control of your internet.
+</sub></p>

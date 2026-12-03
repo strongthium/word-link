@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything of word-link that isn't the window: the word table and the clue finder, the clue rules, asking Claude,
+       the saved board and the update check. Kept apart from the UI so that tests/ can run it headless. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Strongthium.WordLink</RootNamespace>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <!-- The word table (tools/BuildWordData makes it), inside the program. It's committed; the condition only lets
+       BuildWordData, which uses this library, build before there is one. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\words.bin" LogicalName="words.bin" Condition="Exists('Data\words.bin')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WordLink.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+<UserControl x:Class="Strongthium.WordLink.App.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- The Anthropic API key for Ask Claude, and where the board is kept. -->
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,26,32,32" MaxWidth="720" HorizontalAlignment="Left">
+      <TextBlock Text="Settings" Style="{StaticResource PageTitle}" Margin="0,0,0,18" />
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="&#xE945;" Style="{StaticResource Icon}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+            <TextBlock Text="Ask Claude" Style="{StaticResource Heading}" Margin="10,0,0,0" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap"
+                     Text="Ask Claude sends the board's words, by colour, to Anthropic's Claude, which suggests a clue and says why. It uses your own Anthropic API key, and Anthropic bills each question to it: a fraction of a cent. Nothing is sent until you press Ask Claude, and nothing but the board's words and the boldness." />
+          <TextBlock Style="{StaticResource Caption}" Margin="0,8,0,14">
+            <Run Text="Make a key at " /><Hyperlink NavigateUri="https://console.anthropic.com/settings/keys" RequestNavigate="Link_RequestNavigate">console.anthropic.com</Hyperlink><Run Text=". It's kept encrypted for your Windows account, on this PC only." />
+          </TextBlock>
+          <TextBlock Text="Anthropic API key" Style="{StaticResource Label}" />
+          <PasswordBox x:Name="KeyBox" PasswordChanged="KeyBox_PasswordChanged" AutomationProperties.Name="Anthropic API key" />
+          <WrapPanel Margin="0,12,0,0">
+            <Button x:Name="SaveButton" Content="Save key" Style="{DynamicResource AccentButtonStyle}" Padding="14,6" Margin="0,0,8,0" Click="Save_Click" IsEnabled="False" />
+            <Button x:Name="RemoveButton" Content="Remove key" Padding="12,6" Click="Remove_Click" />
+          </WrapPanel>
+          <TextBlock x:Name="KeyState" Style="{StaticResource Caption}" Margin="0,10,0,0" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Your data" Style="{StaticResource Heading}" Margin="0,0,0,8" />
+          <TextBlock TextWrapping="Wrap"
+                     Text="The board and these settings are kept in one folder, and nowhere else. The suggestions are worked out on this PC, from the word table inside the program." />
+          <TextBlock x:Name="FolderText" Style="{StaticResource Caption}" Margin="0,8,0,10" />
+          <Button Content="Open the folder" Padding="12,6" HorizontalAlignment="Left" Click="Folder_Click" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -5,8 +5,9 @@ namespace Strongthium.WordLink.App;
 /// <summary>
 /// The command line: <c>--sample</c> shows a made-up board instead of the saved one, saves nothing and asks neither
 /// GitHub nor Claude; <c>--theme light|dark</c> sets the look rather than following Windows; <c>--team blue</c>,
-/// <c>--find</c>, <c>--claude</c>, <c>--about</c> and <c>--settings</c> open with that done (for the README's
-/// pictures). <c>--wait-for pid</c> is how an update starts the new program.
+/// <c>--find</c>, <c>--claude</c>, <c>--about</c> and <c>--settings</c> open with that done; <c>--guess</c> opens
+/// the guessers' side, with <c>--clue word</c> and <c>--number n</c> typed in (for the README's pictures).
+/// <c>--wait-for pid</c> is how an update starts the new program.
 /// </summary>
 internal static class Program
 {
@@ -16,6 +17,9 @@ internal static class Program
     public static bool ShowAbout { get; private set; }
     public static bool ShowSettings { get; private set; }
     public static Colour? Team { get; private set; }
+    public static bool Guess { get; private set; }
+    public static string? Clue { get; private set; }
+    public static int? Number { get; private set; }
 
     [STAThread]
     private static int Main(string[] args)
@@ -33,6 +37,12 @@ internal static class Program
                 case "--settings": ShowSettings = true; break;
                 case "--theme" when i + 1 < args.Length: theme = args[++i]; break;
                 case "--team" when i + 1 < args.Length: Team = args[++i] == "blue" ? Colour.Blue : Colour.Red; break;
+                case "--guess": Guess = true; break;
+                case "--clue" when i + 1 < args.Length: Clue = args[++i]; break;
+                case "--number" when i + 1 < args.Length && int.TryParse(args[i + 1], out var number):
+                    Number = number;
+                    i++;
+                    break;
                 case "--wait-for" when i + 1 < args.Length && int.TryParse(args[i + 1], out var pid):
                     waitFor = pid;
                     i++;

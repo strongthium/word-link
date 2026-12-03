@@ -19,6 +19,19 @@ What each message means, and what to do about it.
 | *ZYZZYVA isn't a word it knows, so it was left out. Check the spelling, or ask Claude.* | under the clues: the table doesn't know that word, so the clues neither aim for it nor avoid it |
 | *The board couldn't be saved: …* | the folder in `%LOCALAPPDATA%` couldn't be written to, with Windows' reason. The board on the screen is still right |
 
+## Guessing
+
+| | |
+|---|---|
+| *SWEETT isn't a word it knows. Check the spelling.* | the clue isn't in the word table: check it, or try a word close to it |
+| *There are no words on the board yet.* | type the 25 words into the box above the grid first |
+| *Every word on the board has been marked.* | every word is picked: the game is over, or a word was marked by mistake |
+| *OCEAN is on the board itself, so it isn't a fair clue; it's left out.* | the clue is one of the words in the grid, which a clue can't be: that word is left out of the list |
+| *ZYZZYVA isn't a word it knows, so it was left out.* | under the list: the table doesn't know that word in the grid, so it's never lit up |
+| *Nothing on the board fits it well. The closest are below.* | no word still in play fits the clue even weakly: the three closest are listed anyway |
+| *The board holds 25 words, so 2 were left out.* | more words were typed than there were empty tiles: take a word off to make room |
+| *The board couldn't be saved: …* | as above: the grid on the screen is still right |
+
 ## Ask Claude
 
 | | |

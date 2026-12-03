@@ -7,6 +7,7 @@
 # The board
 
 The left of the main window: the words on the table, in four groups by colour. Everything else works from what's here.
+This is the clue-giver's side, **Give a clue** at the top; **Guess** is the guessers' (see [Guessing](guessing.md)).
 
 ![The board and its clues](board.png)
 

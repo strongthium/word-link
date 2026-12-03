@@ -29,11 +29,14 @@ internal static class Program
             case "sim" when args.Length >= 3:
                 Similarities(table, args[1..]);
                 return 0;
+            case "guess" when args.Length >= 2:
+                Guess(table, args[1..]);
+                return 0;
             case "try":
                 Try(args.Length >= 2 && File.Exists(args[1]) ? args[1] : table, args.Skip(1).ToArray());
                 return 0;
             default:
-                Console.WriteLine("build <glove.6B.zip> [words.bin]   makes the word table\ntry [words.bin] [red|blue] [careful|normal|bold]   clues for the sample board");
+                Console.WriteLine("build <glove.6B.zip> [words.bin]   makes the word table\ntry [words.bin] [red|blue] [careful|normal|bold]   clues for the sample board\nguess <clue> [clue...]   what each clue points to on the sample guess board");
                 return 1;
         }
     }
@@ -163,6 +166,21 @@ internal static class Program
             Console.WriteLine(index.TryGetValue(pairs[i], out var w) && table.Vector(pairs[i + 1]) is { } v
                 ? $"{pairs[i],12} ~ {pairs[i + 1],-12} {table.Similarity(w, v):0.00}"
                 : $"{pairs[i]} or {pairs[i + 1]} isn't in the table");
+    }
+
+    /// <summary>What each clue points to on the sample guess board, best fit first: <c>guess music sea</c>.</summary>
+    private static void Guess(string path, string[] clues)
+    {
+        WordTable table;
+        using (var file = File.OpenRead(path)) table = WordTable.Read(file);
+        var board = GuessBoard.Sample();
+        foreach (var clue in clues)
+        {
+            var search = Guesser.Rank(table, board, clue);
+            Console.WriteLine($"\n{clue}{(search.Problem is { } p ? ": " + p : "")}");
+            foreach (var guess in search.Guesses.Take(8))
+                Console.WriteLine($"  {guess.Rank,2}. {guess.Word,-12} {guess.Similarity:0.00}  {guess.Strength}");
+        }
     }
 
     private static void Try(string path, string[] options)

@@ -44,7 +44,7 @@ Only when the button is pressed, to `api.anthropic.com`, with your key:
 Nothing else: no file, no name, nothing about the PC. Each question costs a fraction of a cent on your key; Anthropic
 bills it to your account, under your account's terms. It uses Claude Opus 5.5.
 
-← [Finding a clue](clues.md) · [Contents](README.md) · [How it finds a clue](how-it-works.md) →
+← [Finding a clue](clues.md) · [Contents](README.md) · [Guessing](guessing.md) →
 
 <!-- strongthium-links -->
 

@@ -14,19 +14,23 @@ word-link --sample                    # the made-up board of the pictures
 word-link --theme dark                # light or dark, rather than following Windows
 word-link --sample --find             # finds a clue at once
 word-link --sample --team blue --find # for blue
+word-link --sample --guess --clue music --number 2   # the guessers' side, with a clue
 word-link --about                     # opens About as well
 word-link --settings                  # opens Settings as well
 ```
 
 | | |
 |---|---|
-| `--sample` | a made-up board of 25 words instead of the saved one. Nothing is saved, **Ask Claude** shows a made-up answer without asking Claude, and About doesn't ask GitHub |
+| `--sample` | a made-up board of 25 words instead of the saved one, and the same words in the guess grid with three picked. Nothing is saved, **Ask Claude** shows a made-up answer without asking Claude, and About doesn't ask GitHub |
 | `--theme light` or `--theme dark` | the look, rather than following Windows' light or dark mode |
 | `--team red` or `--team blue` | opens with **Clue for** set to that team |
 | `--find` | presses **Find a clue** once the window is open |
 | `--claude` | presses **Ask Claude** once the window is open (it asks Claude, unless with `--sample`) |
 | `--about` | opens the About window as well |
 | `--settings` | opens the Settings window as well |
+| `--guess` | opens the guessers' side (see [Guessing](guessing.md)) |
+| `--clue <word>` | types that clue on the guessers' side |
+| `--number <n>` | sets the clue's number, 1 to 9 |
 | `--wait-for <pid>` | used by an update: the new program waits for the old one to close, then deletes it |
 
 ← [About and updates](about.md) · [Contents](README.md) · [Messages](messages.md) →

@@ -15,10 +15,11 @@ One folder, `%LOCALAPPDATA%\Strongthium\word-link\`, and nothing anywhere else:
 | | |
 |---|---|
 | `board.json` | the board's words, their colours and which are guessed, with whose clue it was and the boldness. Written at every change |
-| `settings.json` | the Anthropic API key, encrypted for your Windows account (DPAPI), so it can't be read from another account or another PC. Only once a key is saved |
+| `guess.json` | the guess grid's 25 words, and what each turned out to be. Written at every change |
+| `settings.json` | the Anthropic API key, encrypted for your Windows account (DPAPI), so it can't be read from another account or another PC; and which side was open last. Only once a key is saved or the side is changed |
 
 **Open the folder**, in [Settings](settings.md), shows it in Explorer. To remove everything, close the program and
-delete the folder. A damaged `board.json` is ignored, and the program starts with an empty board.
+delete the folder. A damaged `board.json` or `guess.json` is ignored, and the program starts with an empty board or grid.
 
 The sample (`--sample`) writes nothing.
 
@@ -27,6 +28,7 @@ The sample (`--sample`) writes nothing.
 | | When | To | What |
 |---|---|---|---|
 | **Find a clue** | never | | it works on the PC, from the table inside the program |
+| **Guess** | never | | the same: it works on the PC |
 | **Ask Claude** | each time it's pressed | `api.anthropic.com`, with your key | which team, the board's words by colour (guessed and unguessed), and the boldness. See [Ask Claude](ask-claude.md) |
 | The update check | when About is opened, or **Check again** is pressed | `api.github.com` and, to update, `github.com` | that the question came from your address, and which program and version asked. See [About and updates](about.md) |
 

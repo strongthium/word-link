@@ -38,6 +38,8 @@ public sealed partial class MainWindow : Window
 
         (board.Team == Colour.Blue ? BlueTeam : RedTeam).IsChecked = true;
         (board.Boldness switch { Boldness.Careful => Careful, Boldness.Bold => Bold, _ => Normal }).IsChecked = true;
+        var guessing = Program.Guess || (!Program.Sample && App.Store.LoadSettings().View == "guess");
+        (guessing ? GuessMode : GiveMode).IsChecked = true;
         loading = false;
         ShowClaudeState();
 
@@ -123,12 +125,37 @@ public sealed partial class MainWindow : Window
 
     private void NewBoard_Click(object sender, RoutedEventArgs e)
     {
+        if (Guessing)
+        {
+            GuessView.NewBoard(this);
+            return;
+        }
         if (board.Words.Count == 0) return;
         if (MessageBox.Show(this, "Take every word off the board, to start a new game?", "New board", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK)
             return;
         board.NewGame();
         foreach (var group in groups) group.Words.Clear();
         BoardChanged();
+    }
+
+    private bool Guessing => GuessMode.IsChecked == true;
+
+    /// <summary>The clue-giver's side or the guessers': one shows in place of the other, and the choice is remembered.</summary>
+    private void Side_Changed(object sender, RoutedEventArgs e)
+    {
+        var guessing = Guessing;
+        GuessView.Visibility = guessing ? Visibility.Visible : Visibility.Collapsed;
+        Groups.Visibility = CluePanel.Visibility = guessing ? Visibility.Collapsed : Visibility.Visible;
+        Tagline.Text = guessing ? "Type in the 25 words, then the clue you were given." : "Type in the board by colour, then find a clue.";
+        if (guessing && IsLoaded) GuessView.FocusStart();
+        if (loading || Program.Sample) return;
+        try
+        {
+            App.Store.SaveSettings(App.Store.LoadSettings() with { View = guessing ? "guess" : "give" });
+        }
+        catch (Exception problem) when (problem is IOException or UnauthorizedAccessException)
+        {
+        }
     }
 
     private void Choice_Changed(object sender, RoutedEventArgs e)

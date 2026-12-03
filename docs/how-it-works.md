@@ -65,7 +65,7 @@ It knows which words turn up together, not what they mean. So some clues are odd
 outside its table, and it doesn't know names or phrases as clues. [Ask Claude](ask-claude.md) is there for all of
 that.
 
-← [Ask Claude](ask-claude.md) · [Contents](README.md) · [Settings](settings.md) →
+← [Guessing](guessing.md) · [Contents](README.md) · [Settings](settings.md) →
 
 <!-- strongthium-links -->
 

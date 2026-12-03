@@ -42,12 +42,22 @@
       </StackPanel>
       <StackPanel Orientation="Horizontal">
         <Image x:Name="Logo" Width="32" Height="32" />
-        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center" Width="330">
           <TextBlock Text="Word Link" FontSize="18" FontWeight="SemiBold" />
-          <TextBlock Text="Type in the board by colour, then find a clue." Style="{StaticResource Caption}" />
+          <TextBlock x:Name="Tagline" Style="{StaticResource Caption}" />
+        </StackPanel>
+        <!-- Which side of the game: giving the clue, or guessing from it -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <RadioButton x:Name="GiveMode" Content="Give a clue" Style="{StaticResource Segment}" GroupName="Side" Padding="14,7" Checked="Side_Changed"
+                       ToolTip="For the clue-giver: the board by colour in, a clue out" />
+          <RadioButton x:Name="GuessMode" Content="Guess" Style="{StaticResource Segment}" GroupName="Side" Padding="14,7" Checked="Side_Changed"
+                       ToolTip="For the guessers: the 25 words in, the clue matched against them" />
         </StackPanel>
       </StackPanel>
     </DockPanel>
+
+    <!-- The guessers' side, in place of the board and the clue -->
+    <local:GuessPage x:Name="GuessView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Collapsed" />
 
     <!-- The board: four groups -->
     <ItemsControl x:Name="Groups" Grid.Row="1" Focusable="False">
@@ -107,7 +117,7 @@
     </ItemsControl>
 
     <!-- The clue -->
-    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="0">
+    <Border x:Name="CluePanel" Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="0">
       <DockPanel>
         <StackPanel DockPanel.Dock="Top" Margin="20,18,20,0">
           <!-- Whose clue (filled in the team's colour) and how bold, side by side -->

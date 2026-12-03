@@ -53,7 +53,7 @@ public sealed class Board
         return pieces;
     }
 
-    private static string Tidy(string text) => string.Join(' ', text.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToUpperInvariant();
+    internal static string Tidy(string text) => string.Join(' ', text.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToUpperInvariant();
 
     public void NewGame() => Words.Clear();
 

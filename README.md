@@ -11,8 +11,10 @@
 `word-link` is a Windows clue generator for word-association party games played by two teams, where a clue-giver
 gives one word and a number. You type in the board's words by colour: your team's, the other team's, the neutral ones
 and the black one that loses the game. It suggests the clue that links the most of your words while staying clear of
-everyone else's, above all the black one. It works it out on your PC, from a built-in table of 40,000 English words,
-and can ask Claude for a second opinion with your own API key.
+everyone else's, above all the black one. It also works the other way, for the guessers: type in the 25 words and the
+clue you were given, and the words it points to light up, best first, as you mark what each pick turned out to be. It
+works it all out on your PC, from a built-in table of 40,000 English words, and can ask Claude for a second opinion on
+a clue with your own API key.
 
 It runs on Windows 10 and 11, is one file of about 4 MB with nothing to install, and sends nothing anywhere unless you
 press **Ask Claude**, or open About, which asks GitHub for the latest version.
@@ -57,6 +59,16 @@ so in red. A word it doesn't know is left out, and it says which.
 number, the words it's for and a sentence on why. Its clue is checked against the same rules. It needs your own
 Anthropic API key, set in **Settings**, and each question costs a fraction of a cent on it.
 
+### Guessing
+
+**Guess**, at the top, turns it round for the players guessing. Type the board's 25 words into the box above the grid,
+in the order they lie on the table, and type the clue you were given. The words still in play that fit it are ringed
+in amber with their rank, best first, and listed on the right as strong, likely or weak fits; give the clue's number,
+and that many are the ones to pick. Click a word once it's picked to mark what it turned out to be: each click makes it
+blue, red, white, black, then unpicked again, and right-click chooses straight away. Marked words are out of play.
+
+![Guessing from the clue music, for 2](docs/guess.png)
+
 ## How it finds a clue
 
 The word table holds, for each of 40,000 common English words, 100 numbers that place it among the others: words used
@@ -92,6 +104,7 @@ From the command line:
 word-link --sample          # the made-up board of the pictures; nothing is saved or sent
 word-link --theme dark      # light or dark, rather than following Windows
 word-link --sample --find   # finds a clue at once (--team blue for blue's)
+word-link --sample --guess  # the guessers' side (--clue music --number 2 types a clue in)
 word-link --about           # opens About as well (--settings for Settings)
 ```
 
@@ -109,13 +122,13 @@ and version asked.
 
 ## Your data
 
-The board and the settings are kept in `%LOCALAPPDATA%\Strongthium\word-link\`, as `board.json` and `settings.json`,
-and nowhere else. The API key in `settings.json` is encrypted for your Windows account (DPAPI), so it can't be read
-from another account or another PC.
+The board, the guess grid and the settings are kept in `%LOCALAPPDATA%\Strongthium\word-link\`, as `board.json`,
+`guess.json` and `settings.json`, and nowhere else. The API key in `settings.json` is encrypted for your Windows
+account (DPAPI), so it can't be read from another account or another PC.
 
-**Find a clue** sends nothing: it works on the PC. **Ask Claude** sends the board's unguessed and guessed words, by
-colour, and the boldness to `api.anthropic.com` with your key, and nothing else, only when you press it. Anthropic
-handles it under the terms of your own API account.
+**Find a clue** and **Guess** send nothing: they work on the PC. **Ask Claude** sends the board's unguessed and guessed
+words, by colour, and the boldness to `api.anthropic.com` with your key, and nothing else, only when you press it.
+Anthropic handles it under the terms of your own API account.
 
 ## Building
 

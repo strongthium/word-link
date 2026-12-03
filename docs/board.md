@@ -52,8 +52,9 @@ box.
 
 ## Saved as you go
 
-Every change is saved at once (see [Your data](your-data.md)), with whose clue it was and the boldness, so closing the
-program and opening it again brings the game back as it was. The sample (`--sample`) saves nothing.
+Every change is saved at once (see [Your data](your-data.md)), with whose clue it was, the boldness, the clues found
+and Claude's clue, so closing the program and opening it again brings the game back as it was, on the side that was
+open. The sample (`--sample`) saves nothing.
 
 [Contents](README.md) · [Finding a clue](clues.md) →
 

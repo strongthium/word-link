@@ -24,6 +24,12 @@ public sealed class Board
     public Colour Team { get; set; } = Colour.Red;
     public Boldness Boldness { get; set; } = Boldness.Normal;
 
+    /// <summary>Whether the clues were found for the board as it is, and Claude's last clue for it, so that they come back
+    /// with the board. Any change to the board, the team or the boldness clears both.</summary>
+    public bool CluesShown { get; set; }
+
+    public ClaudeClue? ClaudeAnswer { get; set; }
+
     public IEnumerable<BoardWord> Of(Colour colour) => Words.Where(w => w.Colour == colour);
 
     public IEnumerable<BoardWord> Open => Words.Where(w => !w.Guessed);
@@ -55,9 +61,15 @@ public sealed class Board
 
     internal static string Tidy(string text) => string.Join(' ', text.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToUpperInvariant();
 
-    public void NewGame() => Words.Clear();
+    public void NewGame()
+    {
+        Words.Clear();
+        CluesShown = false;
+        ClaudeAnswer = null;
+    }
 
-    public string ToJson() => JsonSerializer.Serialize(new Saved(Words.Select(w => new SavedWord(w.Text, w.Colour, w.Guessed)).ToList(), Team, Boldness), BoardJson.Default.Saved);
+    public string ToJson() => JsonSerializer.Serialize(new Saved(Words.Select(w => new SavedWord(w.Text, w.Colour, w.Guessed)).ToList(), Team, Boldness, CluesShown,
+        ClaudeAnswer is { } a ? new SavedClaude(a.Clue, a.Number, [.. a.Links], a.Reason) : null), BoardJson.Default.Saved);
 
     public static Board FromJson(string json)
     {
@@ -67,12 +79,16 @@ public sealed class Board
             Words = saved.Words.Where(w => !string.IsNullOrWhiteSpace(w.Text)).Select(w => new BoardWord(w.Text, w.Colour, w.Guessed)).ToList(),
             Team = saved.Team is Colour.Red or Colour.Blue ? saved.Team : Colour.Red,
             Boldness = saved.Boldness,
+            CluesShown = saved.CluesShown,
+            ClaudeAnswer = saved.Claude is { Clue.Length: > 0 } c ? new ClaudeClue(c.Clue, c.Number, c.Links ?? [], c.Reason ?? "") : null,
         };
     }
 
     internal sealed record SavedWord(string Text, Colour Colour, bool Guessed);
 
-    internal sealed record Saved(List<SavedWord> Words, Colour Team, Boldness Boldness);
+    internal sealed record SavedClaude(string Clue, int Number, List<string>? Links, string? Reason);
+
+    internal sealed record Saved(List<SavedWord> Words, Colour Team, Boldness Boldness, bool CluesShown = false, SavedClaude? Claude = null);
 
     /// <summary>A made-up board, for the sample and the README's pictures.</summary>
     public static Board Sample()

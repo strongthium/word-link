@@ -84,6 +84,27 @@ are, so the top of the list is the place to start thinking, not an order to foll
 A word it doesn't know is left out, and it says which. A clue that's one of the words on the board isn't a fair clue,
 so that word is left out, and it says so.
 
+## Ask Claude
+
+**Ask Claude**, at the bottom of the clue's panel, asks Claude which words the clue points to, as a strong player would
+think it through: what the clue-giver meant, and why they chose this word rather than another. It sends the words still
+in play, the words already picked with what each turned out to be, and the clue with its number, to Anthropic's Claude
+with your own API key (set in [Settings](settings.md)), and nothing else. Each question costs a fraction of a cent on
+the key. A bar runs until it answers.
+
+Its picks then light up the grid just as the word table's do: ringed in amber with their rank, best first. With a
+number, its first that many are ringed and any more it suggests are tinted; with no number, all of them are ringed. The
+list shows each with Claude's reason, and under the list, its advice on how far to go.
+
+![Claude's picks for sweet, for 2, in the sample](guess-claude.png)
+
+**Ranked by** appears above the list once Claude has answered, to switch the grid between the word table's ranking
+(**Built in**) and Claude's. Claude's picks stay while you mark words: one that's been marked fades in the list and says
+what it turned out to be (*Picked: blue*). Changing the clue, its number or the words drops them; ask again.
+
+The button is greyed out until there's a key, a clue and a word still in play. Claude only picks words still on the
+board: any other word in its answer is left out. In the sample, Claude isn't asked, and the made-up answer says so.
+
 ## New board
 
 **New board**, at the top right, empties the grid for the next game, after asking. It works on the side that's open:
@@ -91,8 +112,9 @@ the clue-giver's board and the guess grid keep their own words.
 
 ## Saved as you go
 
-The grid and its marks are saved at every change (see [Your data](your-data.md)), and so is which side was open, so the
-program opens where it was left. The clue isn't kept. The sample (`--sample --guess`) saves nothing.
+The grid and its marks, the clue and its number, and Claude's picks are saved at every change (see
+[Your data](your-data.md)), and so is which side was open, so closing the program and opening it again brings the game
+back as it was left. The sample (`--sample --guess`) saves nothing.
 
 ← [Ask Claude](ask-claude.md) · [Contents](README.md) · [How it finds a clue](how-it-works.md) →
 

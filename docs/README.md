@@ -22,6 +22,7 @@ Guessing instead:
 ```
 1. Press Guess at the top, and type the board's 25 words into the box above the grid, in order.
 2. Type the clue you were given, and its number: the words it points to light up, best first.
+   Press Ask Claude for Claude's picks instead.
 3. Click each word once it's picked, to mark it blue, red, white or black.
 ```
 
@@ -31,7 +32,7 @@ Guessing instead:
 - [Finding a clue](clues.md): whose clue, how bold, and what each suggestion says.
 - [Ask Claude](ask-claude.md): a second opinion from Claude, with your own API key, and what's sent.
 - [Guessing](guessing.md): the other side of the game: the 25 words in a grid, marking what's picked, and what a clue
-  points to.
+  points to, by the word table or by Claude.
 
 ## Reference
 

@@ -45,8 +45,18 @@ public sealed partial class MainWindow : Window
 
         Loaded += (_, _) =>
         {
+            // The clues and Claude's answer come back with the board, as they were left.
             if (Program.Find) Find_Click(this, new RoutedEventArgs());
-            if (Program.AskClaude) Claude_Click(this, new RoutedEventArgs());
+            else
+            {
+                if (board.CluesShown) ShowFound();
+                if (board.ClaudeAnswer is { } answer) ShowClaudeCard(answer);
+            }
+            if (Program.AskClaude)
+            {
+                if (Guessing) GuessView.AskClaude();
+                else Claude_Click(this, new RoutedEventArgs());
+            }
             if (Program.ShowSettings) Settings_Click(this, new RoutedEventArgs());
             if (Program.ShowAbout) About_Click(this, new RoutedEventArgs());
         };
@@ -79,12 +89,14 @@ public sealed partial class MainWindow : Window
     private void BoardChanged()
     {
         foreach (var group in groups) group.Refresh();
-        Save();
         ClearClues();
+        Save();
     }
 
     private void ClearClues()
     {
+        board.CluesShown = false;
+        board.ClaudeAnswer = null;
         Clues.ItemsSource = null;
         Problem.Visibility = Unknown.Visibility = Visibility.Collapsed;
         ClaudeCard.Visibility = ClaudeProblem.Visibility = Visibility.Collapsed;
@@ -161,13 +173,21 @@ public sealed partial class MainWindow : Window
     private void Choice_Changed(object sender, RoutedEventArgs e)
     {
         if (loading) return;
-        Save();
         ClearClues();
+        Save();
     }
 
     private void Find_Click(object sender, RoutedEventArgs e)
     {
         ClearClues();
+        ShowFound();
+        board.CluesShown = true;
+        Save();
+    }
+
+    /// <summary>Finds the clues for the board as it is, and lists them.</summary>
+    private void ShowFound()
+    {
         var search = ClueFinder.Find(WordTable.Load(), board, Team, Boldness);
         Clues.ItemsSource = search.Clues.Select((clue, rank) => new ClueRow(clue, rank)).ToList();
         if (search.Problem is { } problem)
@@ -190,6 +210,7 @@ public sealed partial class MainWindow : Window
         ClaudeNote.Text = Program.Sample ? "In the sample, Claude isn't asked."
             : ready ? "Sends the board's words to Claude, with your API key."
             : "Add your Anthropic API key in Settings to ask Claude.";
+        GuessView.ShowClaudeState();
     }
 
     private async void Claude_Click(object sender, RoutedEventArgs e)
@@ -229,6 +250,13 @@ public sealed partial class MainWindow : Window
     }
 
     private void ShowClaude(ClaudeClue clue)
+    {
+        ShowClaudeCard(clue);
+        board.ClaudeAnswer = clue;
+        Save();
+    }
+
+    private void ShowClaudeCard(ClaudeClue clue)
     {
         ClaudeWord.Text = clue.Clue;
         ClaudeCount.Text = clue.Number.ToString();

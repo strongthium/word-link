@@ -15,6 +15,8 @@ word-link --theme dark                # light or dark, rather than following Win
 word-link --sample --find             # finds a clue at once
 word-link --sample --team blue --find # for blue
 word-link --sample --guess --clue music --number 2   # the guessers' side, with a clue
+word-link --sample --guess --clue sweet --claude      # and Claude's picks (made up, in the sample)
+word-link --data D:\Games\word-link   # keeps the game in that folder
 word-link --about                     # opens About as well
 word-link --settings                  # opens Settings as well
 ```
@@ -25,12 +27,13 @@ word-link --settings                  # opens Settings as well
 | `--theme light` or `--theme dark` | the look, rather than following Windows' light or dark mode |
 | `--team red` or `--team blue` | opens with **Clue for** set to that team |
 | `--find` | presses **Find a clue** once the window is open |
-| `--claude` | presses **Ask Claude** once the window is open (it asks Claude, unless with `--sample`) |
+| `--claude` | presses **Ask Claude** once the window is open, on the side that opens (it asks Claude, unless with `--sample`) |
 | `--about` | opens the About window as well |
 | `--settings` | opens the Settings window as well |
 | `--guess` | opens the guessers' side (see [Guessing](guessing.md)) |
 | `--clue <word>` | types that clue on the guessers' side |
 | `--number <n>` | sets the clue's number, 1 to 9 |
+| `--data <folder>` | keeps the board, the guess grid and the settings in that folder instead of `%LOCALAPPDATA%\Strongthium\word-link\`: a game of its own, or one on a USB stick |
 | `--wait-for <pid>` | used by an update: the new program waits for the old one to close, then deletes it |
 
 ← [About and updates](about.md) · [Contents](README.md) · [Messages](messages.md) →

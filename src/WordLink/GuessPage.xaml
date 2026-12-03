@@ -101,6 +101,16 @@
                         ToolTip="How many words the clue is for, if it was given" />
             </StackPanel>
           </Grid>
+          <!-- Whose ranking the grid shows, once Claude has answered this clue -->
+          <DockPanel x:Name="SourceRow" Margin="0,14,0,0" Visibility="Collapsed">
+            <TextBlock Text="Ranked by" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <UniformGrid Rows="1">
+              <RadioButton x:Name="BuiltInSource" Content="Built in" Style="{StaticResource Segment}" GroupName="Source" Padding="8,5" Checked="Source_Changed"
+                           ToolTip="The word table inside the program" />
+              <RadioButton x:Name="ClaudeSource" Content="Claude" Style="{StaticResource Segment}" GroupName="Source" Padding="8,5" Checked="Source_Changed"
+                           ToolTip="Claude's picks for this clue" />
+            </UniformGrid>
+          </DockPanel>
           <TextBlock x:Name="Summary" Margin="0,14,0,0" TextWrapping="Wrap" FontWeight="SemiBold" Visibility="Collapsed" />
         </StackPanel>
 
@@ -112,6 +122,27 @@
           </TextBlock>
         </Border>
 
+        <!-- Claude, above that -->
+        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="20,14,20,14">
+          <StackPanel>
+            <DockPanel>
+              <Button x:Name="ClaudeButton" DockPanel.Dock="Right" Padding="12,6" Click="Claude_Click" ToolTipService.ShowOnDisabled="True">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="&#xE945;" Style="{StaticResource Icon}" FontSize="14" />
+                  <TextBlock Text="Ask Claude" Margin="8,0,0,0" />
+                </StackPanel>
+              </Button>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="A second opinion" FontWeight="SemiBold" />
+                <TextBlock x:Name="ClaudeNote" Style="{StaticResource Caption}" />
+              </StackPanel>
+            </DockPanel>
+            <ProgressBar x:Name="ClaudeBar" Height="3" Margin="0,10,0,0" IsIndeterminate="True" Visibility="Collapsed" />
+            <TextBlock x:Name="ClaudeProblem" Style="{StaticResource Caption}" Margin="0,10,0,0" Visibility="Collapsed"
+                       Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+          </StackPanel>
+        </Border>
+
         <!-- The words still in play, best fit first -->
         <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
           <StackPanel Margin="20,0,20,8">
@@ -119,7 +150,7 @@
             <ItemsControl x:Name="Fits" Focusable="False">
               <ItemsControl.ItemTemplate>
                 <DataTemplate DataType="{x:Type local:FitRow}">
-                  <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="0,7,0,8">
+                  <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="0,7,0,8" Opacity="{Binding Opacity}">
                     <Grid>
                       <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="30" />
@@ -133,7 +164,8 @@
                       <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Word}" FontSize="15" FontWeight="SemiBold" />
                         <Border Height="4" CornerRadius="2" HorizontalAlignment="Left" Width="{Binding BarWidth}" Margin="0,4,0,0"
-                                Background="{x:Static local:Palette.Highlight}" Opacity="{Binding BarOpacity}" />
+                                Background="{x:Static local:Palette.Highlight}" Opacity="{Binding BarOpacity}" Visibility="{Binding BarVisible}" />
+                        <TextBlock Text="{Binding Reason}" Style="{StaticResource Caption}" Margin="0,2,0,0" Visibility="{Binding ReasonVisible}" />
                       </StackPanel>
                       <TextBlock Grid.Column="2" Text="{Binding Strength}" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>

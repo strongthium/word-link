@@ -162,21 +162,45 @@ internal sealed class TileRow(GuessTile tile, int index) : Row
     }
 }
 
-/// <summary>A word still in play, in the list of what the clue points to.</summary>
-internal sealed class FitRow(Guess guess, bool pick)
+/// <summary>A word in the list of what the clue points to: from the word table, with a bar for how well it fits, or
+/// from Claude, with its reason. One Claude picked that has since been marked fades, and says what it turned out to be.</summary>
+internal sealed class FitRow
 {
     private static readonly Brush Faint = Palette.HighlightTint(0x80);
 
-    public string Rank { get; } = guess.Rank.ToString();
-    public string Word { get; } = guess.Word;
-    public string Strength { get; } = guess.Strength switch
+    public FitRow(Guess guess, bool pick)
+        : this(guess.Rank, guess.Word, guess.Strength switch
+        {
+            WordLink.Strength.Strong => "Strong",
+            WordLink.Strength.Likely => "Likely",
+            WordLink.Strength.Weak => "Weak",
+            _ => "Long shot",
+        }, "", Math.Clamp(guess.Similarity, 0.02, 1) * 240, pick, faded: false)
     {
-        WordLink.Strength.Strong => "Strong",
-        WordLink.Strength.Likely => "Likely",
-        WordLink.Strength.Weak => "Weak",
-        _ => "Long shot",
-    };
-    public double BarWidth { get; } = Math.Clamp(guess.Similarity, 0.02, 1) * 240;
-    public double BarOpacity { get; } = pick ? 1 : 0.45;
-    public Brush RankBrush { get; } = pick ? Palette.Highlight : Faint;
+    }
+
+    public FitRow(int rank, string word, string strength, string reason, double bar, bool pick, bool faded)
+    {
+        Rank = rank.ToString();
+        Word = word;
+        Strength = strength;
+        Reason = reason;
+        ReasonVisible = reason.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        BarWidth = bar;
+        BarVisible = bar > 0 ? Visibility.Visible : Visibility.Collapsed;
+        BarOpacity = pick ? 1 : 0.45;
+        RankBrush = pick ? Palette.Highlight : Faint;
+        Opacity = faded ? 0.5 : 1;
+    }
+
+    public string Rank { get; }
+    public string Word { get; }
+    public string Strength { get; }
+    public string Reason { get; }
+    public Visibility ReasonVisible { get; }
+    public double BarWidth { get; }
+    public Visibility BarVisible { get; }
+    public double BarOpacity { get; }
+    public Brush RankBrush { get; }
+    public double Opacity { get; }
 }

@@ -30,6 +30,10 @@ Its card shows:
 | **For** | the words it's meant for, matched to the board |
 | The sentence under it | how the clue links them, and which other word it risks, if any |
 
+The card stays, with the clues found, until the board, the team or the boldness changes, and it comes back with the
+board when the program is opened again. On the guessers' side, **Ask Claude** gives Claude's picks for a clue instead:
+see [Guessing](guessing.md#ask-claude).
+
 Its clue is checked against the same rules as the program's own (see [How it finds a clue](how-it-works.md)). One
 that breaks them is turned down with a message, and asking again gives another.
 

@@ -13,8 +13,8 @@ gives one word and a number. You type in the board's words by colour: your team'
 and the black one that loses the game. It suggests the clue that links the most of your words while staying clear of
 everyone else's, above all the black one. It also works the other way, for the guessers: type in the 25 words and the
 clue you were given, and the words it points to light up, best first, as you mark what each pick turned out to be. It
-works it all out on your PC, from a built-in table of 40,000 English words, and can ask Claude for a second opinion on
-a clue with your own API key.
+works it all out on your PC, from a built-in table of 40,000 English words, and can ask Claude for a second opinion,
+on a clue or on a guess, with your own API key. A game is saved as you go, so it comes back as you left it.
 
 It runs on Windows 10 and 11, is one file of about 4 MB with nothing to install, and sends nothing anywhere unless you
 press **Ask Claude**, or open About, which asks GitHub for the latest version.
@@ -66,6 +66,10 @@ in the order they lie on the table, and type the clue you were given. The words 
 in amber with their rank, best first, and listed on the right as strong, likely or weak fits; give the clue's number,
 and that many are the ones to pick. Click a word once it's picked to mark what it turned out to be: each click makes it
 blue, red, white, black, then unpicked again, and right-click chooses straight away. Marked words are out of play.
+
+**Ask Claude**, on this side, sends the words in play, what's been picked and the clue to Claude, and its picks light up
+the grid the same way, each with its reason; **Ranked by** switches between Claude's ranking and the word table's. The
+grid, the clue and Claude's picks are saved with the game.
 
 ![Guessing from the clue music, for 2](docs/guess.png)
 
@@ -127,8 +131,9 @@ The board, the guess grid and the settings are kept in `%LOCALAPPDATA%\Strongthi
 account (DPAPI), so it can't be read from another account or another PC.
 
 **Find a clue** and **Guess** send nothing: they work on the PC. **Ask Claude** sends the board's unguessed and guessed
-words, by colour, and the boldness to `api.anthropic.com` with your key, and nothing else, only when you press it.
-Anthropic handles it under the terms of your own API account.
+words, by colour, and the boldness to `api.anthropic.com` with your key; on the guessers' side, the words in play, the
+words picked with their colours, and the clue. Nothing else is sent, and only when you press it. Anthropic handles it
+under the terms of your own API account.
 
 ## Building
 

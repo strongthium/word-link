@@ -7,7 +7,8 @@ namespace Strongthium.WordLink.App;
 /// GitHub nor Claude; <c>--theme light|dark</c> sets the look rather than following Windows; <c>--team blue</c>,
 /// <c>--find</c>, <c>--claude</c>, <c>--about</c> and <c>--settings</c> open with that done; <c>--guess</c> opens
 /// the guessers' side, with <c>--clue word</c> and <c>--number n</c> typed in (for the README's pictures).
-/// <c>--wait-for pid</c> is how an update starts the new program.
+/// <c>--data folder</c> keeps everything in that folder instead of %LOCALAPPDATA%. <c>--wait-for pid</c> is how an
+/// update starts the new program.
 /// </summary>
 internal static class Program
 {
@@ -20,6 +21,7 @@ internal static class Program
     public static bool Guess { get; private set; }
     public static string? Clue { get; private set; }
     public static int? Number { get; private set; }
+    public static string? DataFolder { get; private set; }
 
     [STAThread]
     private static int Main(string[] args)
@@ -39,6 +41,7 @@ internal static class Program
                 case "--team" when i + 1 < args.Length: Team = args[++i] == "blue" ? Colour.Blue : Colour.Red; break;
                 case "--guess": Guess = true; break;
                 case "--clue" when i + 1 < args.Length: Clue = args[++i]; break;
+                case "--data" when i + 1 < args.Length: DataFolder = Path.GetFullPath(args[++i]); break;
                 case "--number" when i + 1 < args.Length && int.TryParse(args[i + 1], out var number):
                     Number = number;
                     i++;

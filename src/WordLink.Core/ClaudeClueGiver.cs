@@ -25,7 +25,7 @@ public sealed class ClaudeClueGiver(string apiKey, HttpClient? http = null)
     // Fallbacks: "default" lets the API choose a model to answer if a safety classifier declines.
     private const string FallbackBeta = "server-side-fallback-2026-07-01";
 
-    private static readonly HttpClient SharedHttp = new() { Timeout = TimeSpan.FromMinutes(3) };
+    internal static readonly HttpClient SharedHttp = new() { Timeout = TimeSpan.FromMinutes(3) };
 
     private readonly HttpClient http = http ?? SharedHttp;
 
@@ -51,7 +51,7 @@ public sealed class ClaudeClueGiver(string apiKey, HttpClient? http = null)
     /// <summary>A clue for the team's unguessed words. The answer is checked against the clue rules and the board.</summary>
     public async Task<ClaudeClue> ClueAsync(Board board, Colour team, Boldness boldness, CancellationToken cancel = default)
     {
-        var answer = await AskAsync(Request(Ask(board, team, boldness)), cancel);
+        var answer = await SendAsync(http, apiKey, Request(Ask(board, team, boldness)), cancel);
         return Check(answer, board, team);
     }
 
@@ -94,7 +94,11 @@ public sealed class ClaudeClueGiver(string apiKey, HttpClient? http = null)
 
     /// <summary>The body of a request: Claude Opus 5.5 at medium effort, one user message, the answer in the schema's
     /// shape, and the server's own fallback models if a safety classifier declines.</summary>
-    internal static string Request(string ask)
+    internal static string Request(string ask) => Body(Instructions, Schema, json => json.WriteString("content", ask));
+
+    /// <summary>A request's body, with these instructions and schema; <paramref name="content"/> writes the user
+    /// message's content (text, or an image and text).</summary>
+    internal static string Body(string system, string schema, Action<Utf8JsonWriter> content)
     {
         using var buffer = new MemoryStream();
         using (var json = new Utf8JsonWriter(buffer))
@@ -103,19 +107,19 @@ public sealed class ClaudeClueGiver(string apiKey, HttpClient? http = null)
             json.WriteString("model", Model);
             json.WriteNumber("max_tokens", 16000);
             json.WriteString("fallbacks", "default");
-            json.WriteString("system", Instructions);
+            json.WriteString("system", system);
             json.WriteStartObject("output_config");
             json.WriteString("effort", "medium");
             json.WriteStartObject("format");
             json.WriteString("type", "json_schema");
             json.WritePropertyName("schema");
-            using (var parsed = JsonDocument.Parse(Schema)) parsed.RootElement.WriteTo(json);
+            using (var parsed = JsonDocument.Parse(schema)) parsed.RootElement.WriteTo(json);
             json.WriteEndObject();
             json.WriteEndObject();
             json.WriteStartArray("messages");
             json.WriteStartObject();
             json.WriteString("role", "user");
-            json.WriteString("content", ask);
+            content(json);
             json.WriteEndObject();
             json.WriteEndArray();
             json.WriteEndObject();
@@ -124,7 +128,7 @@ public sealed class ClaudeClueGiver(string apiKey, HttpClient? http = null)
     }
 
     /// <summary>Sends the request; the JSON text of the answer, or why there isn't one, in plain words.</summary>
-    private async Task<string> AskAsync(string body, CancellationToken cancel)
+    internal static async Task<string> SendAsync(HttpClient http, string apiKey, string body, CancellationToken cancel)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
         request.Headers.Add("x-api-key", apiKey);

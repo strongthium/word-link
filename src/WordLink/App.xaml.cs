@@ -10,8 +10,8 @@ public sealed partial class App : Application
 {
     public static ImageSource Icon { get; } = BitmapFrame.Create(new Uri("pack://application:,,,/word-link;component/Assets/word-link.png"));
 
-    /// <summary>Where the board and settings are kept; in the sample, a store that's never written.</summary>
-    public static Store Store { get; } = new(Store.DefaultFolder);
+    /// <summary>Where the board and settings are kept (--data moves it); in the sample, a store that's never written.</summary>
+    public static Store Store { get; } = new(Program.DataFolder ?? Store.DefaultFolder);
 
     private static readonly byte[] KeyEntropy = "Strongthium word-link"u8.ToArray();
 

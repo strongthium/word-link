@@ -31,6 +31,7 @@ What each message means, and what to do about it.
 | *Nothing on the board fits it well. The closest are below.* | no word still in play fits the clue even weakly: the three closest are listed anyway |
 | *The board holds 25 words, so 2 were left out.* | more words were typed than there were empty tiles: take a word off to make room |
 | *The board couldn't be saved: …* | as above: the grid on the screen is still right |
+| *Claude picked no word that's still on the board; ask again.* | under **Ask Claude**: every word Claude gave was already picked, or isn't on the board. The other **Ask Claude** messages below apply too |
 
 ## Ask Claude
 
